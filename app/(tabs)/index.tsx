@@ -19,6 +19,7 @@ import { usePetState } from '../../hooks/usePetState';
 import { MoodEmoji, MOOD_LABELS } from '../../types';
 import PixelTurtle from '../../components/PixelTurtle';
 import FloatingHearts from '../../components/FloatingHearts';
+import CareCard from '../../components/CareCard';
 
 // The 5 mood options (sad to excited)
 const MOOD_OPTIONS: MoodEmoji[] = ['😢', '😐', '🙂', '😊', '🤩'];
@@ -51,6 +52,8 @@ export default function HomeScreen() {
     getDaysSinceStart,
     streak,
     getStreakMilestone,
+    careCard,
+    completeCareCard,
   } = usePetState();
 
   // Track if user just checked in (for feedback)
@@ -162,6 +165,14 @@ export default function HomeScreen() {
           </View>
         )}
 
+        {/* Daily Care Card */}
+        {careCard?.current && (
+          <CareCard
+            card={careCard.current}
+            onComplete={completeCareCard}
+          />
+        )}
+
         {/* Mochi's Cozy Corner */}
         <View style={styles.cozyCorner}>
           {/* Decorative plants on sides */}
@@ -229,7 +240,7 @@ export default function HomeScreen() {
         {/* Pet mood description */}
         <Text style={styles.moodDescription}>{getPetMoodText()}</Text>
 
-        {/* Partner Presence Card */}
+        {/* Partner Presence Card - Hidden for Phase 1 (solo focus)
         <View style={styles.partnerCard}>
           <View style={styles.partnerHeader}>
             <Text style={styles.partnerHeartEmoji}>💕</Text>
@@ -240,6 +251,7 @@ export default function HomeScreen() {
             <Text style={styles.partnerLastSeen}>Last check-in: 2h ago</Text>
           </View>
         </View>
+        */}
 
         {/* Mood Check-in Section */}
         <View style={styles.moodSection}>
